@@ -1,0 +1,284 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Mapa conceptual - Comprensión lectora</title>
+  <style>
+    :root{
+      --bg:#f5f7fb;
+      --card:#ffffff;
+      --ink:#1f2937;
+      --muted:#6b7280;
+      --line:#94a3b8;
+      --accent:#2563eb;
+      --accent2:#0f766e;
+      --accent3:#9333ea;
+      --shadow:0 10px 25px rgba(15,23,42,.08);
+      --radius:18px;
+    }
+    *{box-sizing:border-box}
+    body{
+      margin:0;
+      font-family: Arial, Helvetica, sans-serif;
+      background: linear-gradient(180deg,#eef3ff 0%, #f7fafc 100%);
+      color:var(--ink);
+    }
+    .page{
+      max-width: 1400px;
+      margin: 0 auto;
+      padding: 24px;
+    }
+    .header{
+      background: var(--card);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      padding: 18px 22px;
+      margin-bottom: 20px;
+      border-left: 8px solid var(--accent);
+    }
+    .header h1{
+      margin:0 0 8px 0;
+      font-size: 28px;
+    }
+    .meta{
+      display:flex;
+      flex-wrap:wrap;
+      gap:18px;
+      color:var(--muted);
+      font-size:15px;
+    }
+    .board{
+      position:relative;
+      min-height: 1150px;
+      background:
+        radial-gradient(circle at 20% 20%, rgba(37,99,235,.08), transparent 18%),
+        radial-gradient(circle at 80% 15%, rgba(147,51,234,.08), transparent 18%),
+        radial-gradient(circle at 50% 85%, rgba(15,118,110,.08), transparent 20%),
+        var(--bg);
+      border-radius: 28px;
+      box-shadow: var(--shadow);
+      overflow:hidden;
+      border:1px solid #dbe4f0;
+    }
+    .node{
+      position:absolute;
+      width: 280px;
+      background: var(--card);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      padding: 16px 18px;
+      z-index:2;
+    }
+    .node h3{
+      margin:0 0 8px 0;
+      font-size:20px;
+      color:#0f172a;
+    }
+    .node p, .node li{
+      font-size:15px;
+      line-height:1.4;
+    }
+    .node ul{
+      padding-left: 18px;
+      margin:8px 0 0 0;
+    }
+    .center{
+      width: 360px;
+      top: 390px;
+      left: 50%;
+      transform: translateX(-50%);
+      text-align:center;
+      border: 3px solid var(--accent);
+      background: linear-gradient(180deg,#ffffff 0%, #edf4ff 100%);
+    }
+    .center h2{
+      margin:0 0 10px 0;
+      font-size:30px;
+      color:var(--accent);
+    }
+    .tag{
+      display:inline-block;
+      font-size:12px;
+      font-weight:700;
+      letter-spacing:.3px;
+      padding:6px 10px;
+      border-radius:999px;
+      color:white;
+      margin-bottom:10px;
+      background:var(--accent);
+    }
+    .b1{border-top:6px solid var(--accent)}
+    .b2{border-top:6px solid var(--accent2)}
+    .b3{border-top:6px solid var(--accent3)}
+    .b4{border-top:6px solid #ea580c}
+    .b5{border-top:6px solid #059669}
+    .b6{border-top:6px solid #dc2626}
+    .b7{border-top:6px solid #7c3aed}
+    .b8{border-top:6px solid #0891b2}
+    .top-left{top:70px; left:60px;}
+    .top-center{top:55px; left:50%; transform:translateX(-50%);}
+    .top-right{top:70px; right:60px;}
+    .left-mid{top:350px; left:35px;}
+    .right-mid{top:350px; right:35px;}
+    .bottom-left{bottom:120px; left:90px;}
+    .bottom-center{bottom:55px; left:50%; transform:translateX(-50%);}
+    .bottom-right{bottom:120px; right:90px;}
+
+    svg.lines{
+      position:absolute;
+      inset:0;
+      width:100%;
+      height:100%;
+      z-index:1;
+    }
+    .footer{
+      margin-top:18px;
+      background:var(--card);
+      border-radius:var(--radius);
+      box-shadow:var(--shadow);
+      padding:18px 22px;
+      font-size:14px;
+      color:#334155;
+    }
+    .footer h4{margin:0 0 10px 0; font-size:18px;}
+    .small{color:var(--muted); font-size:13px;}
+    @media (max-width: 1200px){
+      .board{min-height: 1800px;}
+      .node, .center{position:relative; inset:auto !important; left:auto !important; right:auto !important; top:auto !important; bottom:auto !important; transform:none !important; width:auto; margin:18px;}
+      svg.lines{display:none;}
+    }
+  </style>
+</head>
+<body>
+  <div class="page">
+    <div class="header">
+      <h1>Mapa conceptual: Comprensión lectora y estrategias de estudio</h1>
+      <div class="meta">
+        <div><strong>Nombre:</strong> ________________________</div>
+        <div><strong>Fecha:</strong> ________________________</div>
+        <div><strong>Actividad:</strong> Modos de leer los textos</div>
+      </div>
+    </div>
+
+    <div class="board">
+      <svg class="lines" viewBox="0 0 1400 1150" preserveAspectRatio="none" aria-hidden="true">
+        <defs>
+          <marker id="dot" markerWidth="8" markerHeight="8" refX="4" refY="4">
+            <circle cx="4" cy="4" r="3" fill="#94a3b8"></circle>
+          </marker>
+        </defs>
+        <line x1="700" y1="500" x2="260" y2="230" stroke="#94a3b8" stroke-width="3" marker-end="url(#dot)"/>
+        <line x1="700" y1="500" x2="700" y2="215" stroke="#94a3b8" stroke-width="3" marker-end="url(#dot)"/>
+        <line x1="700" y1="500" x2="1140" y2="230" stroke="#94a3b8" stroke-width="3" marker-end="url(#dot)"/>
+        <line x1="700" y1="500" x2="220" y2="470" stroke="#94a3b8" stroke-width="3" marker-end="url(#dot)"/>
+        <line x1="700" y1="500" x2="1180" y2="470" stroke="#94a3b8" stroke-width="3" marker-end="url(#dot)"/>
+        <line x1="700" y1="610" x2="280" y2="900" stroke="#94a3b8" stroke-width="3" marker-end="url(#dot)"/>
+        <line x1="700" y1="610" x2="700" y2="1005" stroke="#94a3b8" stroke-width="3" marker-end="url(#dot)"/>
+        <line x1="700" y1="610" x2="1120" y2="900" stroke="#94a3b8" stroke-width="3" marker-end="url(#dot)"/>
+      </svg>
+
+      <div class="node top-left b1">
+        <h3>📘 Leer es comprender</h3>
+        <ul>
+          <li>La lectura no es solo descifrar letras.</li>
+          <li>Implica construir significado.</li>
+          <li>Favorece aprendizaje, autonomía, reflexión y pensamiento crítico.</li>
+        </ul>
+      </div>
+
+      <div class="node top-center b2">
+        <h3>🔎 Tipos de lectura</h3>
+        <ul>
+          <li><strong>Extensiva:</strong> por placer o interés.</li>
+          <li><strong>Intensiva:</strong> para obtener información puntual.</li>
+          <li><strong>Rápida / vistazo:</strong> idea global.</li>
+          <li><strong>Atenta / scanning:</strong> dato específico.</li>
+        </ul>
+      </div>
+
+      <div class="node top-right b3">
+        <h3>🧠 Buen lector</h3>
+        <ul>
+          <li>Lee con propósito.</li>
+          <li>Adapta velocidad y estrategia.</li>
+          <li>Distingue ideas principales y secundarias.</li>
+          <li>Resume, sintetiza e infiere.</li>
+        </ul>
+      </div>
+
+      <div class="node left-mid b4">
+        <h3>🧩 Modelo interactivo</h3>
+        <ul>
+          <li>Comprender = relacionar texto + conocimientos previos.</li>
+          <li>Antes de leer: expectativas y objetivos.</li>
+          <li>Durante la lectura: hipótesis, verificación e inferencias.</li>
+          <li>Intervienen memoria a corto y largo plazo.</li>
+        </ul>
+      </div>
+
+      <div class="node center">
+        <div class="tag">IDEA CENTRAL</div>
+        <h2>Comprensión lectora</h2>
+        <p>
+          Es un <strong>proceso activo</strong> en el que el lector interpreta, selecciona,
+          relaciona, anticipa e infiere para construir el significado del texto.
+        </p>
+        <p class="small">La lectura eficaz une comprensión, estrategia y organización del estudio.</p>
+      </div>
+
+      <div class="node right-mid b5">
+        <h3>✏️ Estrategias de estudio</h3>
+        <ul>
+          <li><strong>Subrayar:</strong> poco y solo lo esencial.</li>
+          <li><strong>Anotar:</strong> con palabras propias.</li>
+          <li><strong>Jerarquizar:</strong> ideas, ejemplos y comentarios.</li>
+          <li><strong>Esquematizar:</strong> tablas, árboles y diagramas radiales.</li>
+        </ul>
+      </div>
+
+      <div class="node bottom-left b6">
+        <h3>🛠️ Microhabilidades</h3>
+        <ul>
+          <li>Percepción y memoria.</li>
+          <li>Anticipación y lectura rápida.</li>
+          <li>Inferencia.</li>
+          <li>Identificación de ideas principales.</li>
+          <li>Leer entre líneas y autoevaluar.</li>
+        </ul>
+      </div>
+
+      <div class="node bottom-center b7">
+        <h3>🏫 Didáctica de la lectura</h3>
+        <ul>
+          <li>Empieza antes de la escuela y continúa toda la vida.</li>
+          <li>Debe trabajarse en todas las materias.</li>
+          <li>Necesita motivación, prelectura y variedad de textos.</li>
+          <li>La escuela debe enseñar a comprender, no solo a oralizar.</li>
+        </ul>
+      </div>
+
+      <div class="node bottom-right b8">
+        <h3>🌐 Reflexión final</h3>
+        <ul>
+          <li>Leer mejor ayuda a estudiar mejor.</li>
+          <li>La comprensión lectora permite analizar textos académicos.</li>
+          <li>El mapa conceptual organiza ideas y facilita el repaso.</li>
+          <li>Las estrategias convierten la lectura en aprendizaje significativo.</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="footer">
+      <h4>Idea de exposición breve</h4>
+      <p>
+        La comprensión lectora es un proceso activo. No consiste solo en leer palabras, sino en
+        entender, relacionar y reflexionar sobre lo leído. Un buen lector usa distintos tipos de
+        lectura según su objetivo, activa conocimientos previos y aplica estrategias como subrayar,
+        tomar apuntes y elaborar diagramas. Por eso, leer bien es fundamental para aprender en
+        cualquier disciplina.
+      </p>
+    </div>
+  </div>
+</body>
+</html>
